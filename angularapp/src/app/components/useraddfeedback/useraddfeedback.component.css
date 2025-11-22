@@ -1,0 +1,152 @@
+.feedback-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.feedback-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat;
+  filter: blur(8px) brightness(0.6);
+  z-index: -1;
+}
+
+.feedback-card {
+  background: rgba(31, 41, 55, 0.8);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+  width: 400px;
+  color: #fff;
+  text-align: center;
+}
+
+.feedback-card h2 {
+  margin-bottom: 20px;
+  color: #b2ff59;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+  width: 100%;         /* Ensures full width usage */
+  box-sizing: border-box;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea {
+  display: block;
+  width: 100% !important;    /* Ensures it stretches to card width */
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 8px;
+  font-size: 1rem;
+  resize: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  outline: none;
+  transition: border-color 0.3s;
+  box-sizing: border-box;   /* Ensures padding is included in width */
+}
+
+
+textarea:focus {
+  border-color: #b2ff59;
+  background: rgba(255,255,255,0.15);
+}
+
+.error {
+  color: #ff7070;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.btn {
+  background: transparent;
+  border: 2px solid #b2ff59;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  color: #b2ff59;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #b2ff59;
+  color: #1b1b1b;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Popup styling */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(29, 60, 114, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: rgba(31, 41, 55, 0.87);
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  color: #b2ff59;
+  font-size: 1.2rem;
+}
+
+.popup-content p {
+  margin-bottom: 10px;
+}
+
+.popup-content button {
+  padding: 8px 16px;
+  background-color: #b2ff59;
+  color: #1b1b1b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.popup-content button:hover {
+  background-color: #a1d35a;
+}
+
+.char-counter {
+  font-size: 0.75rem;
+  color: #8ec07c;
+  margin-top: 4px;
+  text-align: right;
+  user-select: none;
+}

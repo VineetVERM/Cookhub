@@ -1,0 +1,27 @@
+<div class="feedback-wrapper">
+  <div class="feedback-card">
+    <h2>Add Feedback</h2>
+    <form (ngSubmit)="onSubmit()" #feedbackForm="ngForm">
+      <div class="form-group">
+        <label for="feedback">Your Feedback</label>
+        <textarea id="feedback" name="feedback" [(ngModel)]="feedback.FeedbackText" rows="5"
+          placeholder="Write your feedback here..." required maxlength="500" pattern=".*\S.*"></textarea>
+          <div class="char-counter">
+            {{ feedback.FeedbackText?.length || 0 }}/500 characters
+          </div>          
+        <div class="error" *ngIf="submitted && !feedback.FeedbackText">
+          Feedback is required.
+        </div>
+      </div>
+      <button type="submit" class="btn" [disabled]="feedbackForm.invalid">Submit</button>
+    </form>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="popup" *ngIf="showPopup">
+    <div class="popup-content">
+      <p>✅ Successfully Added!</p>
+      <button (click)="closePopup()">OK</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,445 @@
+/* Transparent Navbar */
+
+.navbar {
+
+  position: fixed;
+
+  top: 5px;
+
+  left: 10px;
+
+  width: 97%;
+
+  height: 55px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  color: white;
+
+  z-index: 1000;
+
+  animation: slideDown 0.6s ease-out;
+
+  opacity: 0.95;
+
+  backdrop-filter: blur(6px);
+
+  background: transparent;
+
+  border-radius: 10px;
+
+}
+ 
+/* Logo */
+
+.logo img {
+
+  height: 45px;
+
+  width: auto;
+
+  border-radius: 50%;
+
+  transition: transform 0.6s ease;
+
+}
+
+.logo img:hover {
+
+  transform: rotate(360deg) scale(1.1);
+
+}
+ 
+/* Navigation links */
+
+.nav-links {
+
+  display: flex;
+
+  gap: 20px;
+
+  align-items: center;
+
+  list-style: none;
+
+  margin: 0;
+
+  padding: 0;
+
+}
+ 
+/* User label */
+
+.user-display {
+
+  color: #fff;
+
+  border: 2px solid white;
+
+  border-radius: 6px;
+
+  padding: 8px 16px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  font-style: italic;
+
+  cursor: pointer;
+
+}
+ 
+/* Button Style */
+
+.btn-link {
+
+  color: white;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  font-size: 16px;
+
+  padding: 8px 16px;
+
+  border: 2px solid white;
+
+  border-radius: 6px;
+
+  transition: all 0.4s ease;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: transparent;
+
+  cursor: pointer;
+
+}
+
+.btn-link::before {
+
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 50%;
+
+  height: 100%;
+
+  background: rgba(255,255,255,0.15);
+
+  transform: skewX(-20deg) translateX(-100%);
+
+  transition: transform 0.4s ease;
+
+  pointer-events: none;
+
+  border-radius: 6px;
+
+  filter: blur(0.5px);
+
+}
+
+.btn-link:hover::before {
+
+  transform: skewX(-20deg) translateX(100%);
+
+}
+
+.btn-link:hover {
+
+  color: #b2ff59;
+
+  border-color: #b2ff59;
+
+  transform: translateY(-3px);
+
+}
+ 
+/* Active state */
+
+.active-link {
+
+  font-weight: bold;
+
+  border-bottom: 2px solid white;
+
+}
+ 
+/* Dropdown */
+
+.dropdown {
+
+  position: relative;
+
+}
+
+.dropbtn {
+
+  border: 2px solid white;
+
+  border-radius: 6px;
+
+  padding: 8px 16px;
+
+  background: transparent;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+}
+
+.dropbtn:hover, .dropbtn[aria-expanded="true"] {
+
+  color: #b2ff59;
+
+  border-color: #b2ff59;
+
+  transform: translateY(-3px);
+
+}
+ 
+/* Dropdown menu */
+
+.dropdown-content {
+
+  display: block;
+
+  position: absolute;
+
+  top: 48px;
+
+  left: 0;
+
+  background-color: rgba(31, 41, 55, 0.9);
+
+  min-width: 200px;
+
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+
+  border-radius: 6px;
+
+  overflow: hidden;
+
+  z-index: 10;
+
+  backdrop-filter: blur(6px);
+
+}
+
+.dropdown-content a {
+
+  color: white;
+
+  padding: 10px 16px;
+
+  display: block;
+
+  background: transparent;
+
+  text-decoration: none;
+
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+
+  transition: all 0.3s ease;
+
+}
+
+.dropdown-content a:hover {
+
+  background-color: rgba(255,255,255,0.15);
+
+  color: #b2ff59;
+
+}
+ 
+/* Logout button */
+
+.logout-btn {
+
+  border: 2px solid #ff4d4d;
+
+  border-radius: 6px;
+
+  padding: 8px 16px;
+
+  color: #ff4d4d;
+
+  background: transparent;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+}
+
+.logout-btn:hover {
+
+  background-color: #ff4d4d;
+
+  color: white;
+
+  transform: translateY(-3px);
+
+}
+ 
+/* Modal */
+
+.modal {
+
+  position: fixed;
+
+  z-index: 1000;
+
+  left: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  background-color: rgba(29, 60, 114, 0.5);
+
+  backdrop-filter: blur(4px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+.modal-content {
+
+  background-color: #ffffff;
+
+  padding: 30px 40px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+
+  text-align: center;
+
+  width: 90%;
+
+  max-width: 420px;
+
+}
+
+.modal-content p {
+
+  font-size: 1.25rem;
+
+  color: #333;
+
+  margin-bottom: 25px;
+
+  font-weight: 500;
+
+}
+
+.modal-content .btn {
+
+  padding: 10px 25px;
+
+  border-radius: 6px;
+
+  font-size: 1rem;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin: 0 10px;
+
+  border: none;
+
+  transition: background-color 0.3s ease;
+
+}
+
+.modal-content .logout-btn {
+
+  background-color: #d9534f;
+
+  color: white;
+
+}
+
+.modal-content .logout-btn:hover {
+
+  background-color: #c9302c;
+
+}
+
+.modal-content .btn-secondary {
+
+  background-color: #6c757d;
+
+  color: white;
+
+}
+
+.modal-content .btn-secondary:hover {
+
+  background-color: #5a6268;
+
+}
+ 
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .nav-links {
+
+    gap: 10px;
+
+    font-size: 14px;
+
+  }
+
+}
+ 
+/* Animation */
+
+@keyframes slideDown {
+
+  from {
+
+    transform: translateY(-10px);
+
+    opacity: 0;
+
+  }
+
+  to {
+
+    transform: translateY(0);
+
+    opacity: 1;
+
+  }
+
+}
+
+ 

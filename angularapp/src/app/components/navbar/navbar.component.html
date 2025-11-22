@@ -1,0 +1,11 @@
+<div class="navbar" *ngIf="!(aService.currentUser | async)">
+  <div class="logo">
+    <img [src]="logo" alt="Cooking Hub Logo" routerLink="/home" />
+  </div>
+  <nav class="nav-links">
+    <a class="btn-link" routerLink="/register" routerLinkActive="active">Register</a>
+    <a class="btn-link" routerLink="/login" routerLinkActive="active">Login</a>
+    <!-- Add this in your navbar.component.html -->
+    <!-- <i class="fa fa-user-circle profile-icon" (click)="goToProfile()"></i> -->
+  </nav>
+</div>

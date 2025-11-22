@@ -1,0 +1,50 @@
+
+<!-- Existing search input, table, etc. below -->
+<div class="classes-blur-wrapper">
+  <div class="classes-glass-container">
+    <div class="stats-cards-container">
+      <div class="stat-card" routerLink="/admin/view-class">
+        <h3>Total Classes</h3>
+        <p>{{ totalClasses }}</p>
+      </div>
+      <div class="stat-card" routerLink="/admin/view-applied-request">
+        <h3>Total User Requests</h3>
+        <p>{{ totalUserRequests }}</p>
+      </div>
+      <div class="stat-card" routerLink="/admin/view-feedback">
+        <h3>Total Feedbacks</h3>
+        <p>{{ totalFeedbacks }}</p>
+      </div>
+    </div>
+    <h2>Cooking Classes</h2>
+    <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Search ... " class="search-box" />
+
+    <!-- Your classic table here -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Class Name</th><th>Cuisine Type</th><th>Chef Name</th><th>Location</th>
+            <th>Fee</th><th>Duration (Hours)</th><th>Skill Level</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of filteredClasses; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ c.ClassName }}</td>
+            <td>{{ c.CuisineType }}</td>
+            <td>{{ c.ChefName }}</td>
+            <td>{{ c.Location }}</td>
+            <td>{{ c.Fee }}</td>
+            <td>{{ c.DurationInHours }}</td>
+            <td>{{ c.SkillLevel }}</td>
+            <td>
+              <button class="btn-edit" (click)="onEdit(c.CookingClassId)">Edit</button>
+              <button class="btn-delete" (click)="onDelete(c.CookingClassId)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

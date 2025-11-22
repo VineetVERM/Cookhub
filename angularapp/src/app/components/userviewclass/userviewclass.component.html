@@ -1,0 +1,130 @@
+<!-- <div class="background-blur-wrapper">
+  <div class="glass-content-container">
+    <h2>Available Classes</h2>
+    <input type="text" placeholder="Search classes..." [(ngModel)]="searchTerm" class="search-bar" />
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Class Name</th>
+            <th>Cuisine Type</th>
+            <th>Chef Name</th>
+            <th>Location</th>
+            <th>Duration</th>
+            <th>Fee</th>
+            <th>Ingredients Provided</th>
+            <th>Skill Level</th>
+            <th>Requirements</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let class of filteredClasses(); let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ class.ClassName }}</td>
+            <td>{{ class.CuisineType }}</td>
+            <td>{{ class.ChefName }}</td>
+            <td>{{ class.Location }}</td>
+            <td>{{ class.DurationInHours }}</td>
+            <td>{{ class.Fee }}</td>
+            <td>{{ class.IngredientsProvided }}</td>
+            <td>{{ class.SkillLevel }}</td>
+            <td>{{ class.SpecialRequirements }}</td>
+            <td>
+              <button *ngIf="!class.applied" (click)="apply(class)">Apply</button>
+              <span *ngIf="class.applied">Applied</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <h2>Available Classes</h2>
+  <input type="text" placeholder="Search classes..." [(ngModel)]="searchTerm" class="search-bar" />
+
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Class Name</th>
+        <th>Cuisine Type</th>
+        <th>Chef Name</th>
+        <th>Location</th>
+        <th>Duration</th>
+        <th>Fee</th>
+        <th>Ingredients Provided</th>
+        <th>Skill Level</th>
+        <th>Requirements</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let class of filteredClasses(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ class.ClassName }}</td>
+        <td>{{ class.CuisineType }}</td>
+        <td>{{ class.ChefName }}</td>
+        <td>{{ class.Location }}</td>
+        <td>{{ class.DurationInHours }}</td>
+        <td>{{ class.Fee }}</td>
+        <td>{{ class.IngredientsProvided }}</td>
+        <td>{{ class.SkillLevel }}</td>
+        <td>{{ class.SpecialRequirements }}</td>
+        <td>
+          <button
+            [disabled]="class.applied"
+            (click)="apply(class)"
+            class="btn btn-primary apply-btn">
+            {{ class.applied ? 'Applied' : 'Apply' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<div class="background-blur-wrapper">
+  <div class="glass-content-container">
+    <h2>Available Classes</h2>
+
+    <input type="text" placeholder="Search classes..." [(ngModel)]="searchTerm" class="search-bar"
+      aria-label="Search classes" />
+
+    <div class="cards-container">
+      <div class="class-card" *ngFor="let classItem of filteredClasses(); let i = index" (click)="openModal(classItem)"
+        tabindex="0" role="button" aria-pressed="false">
+        <h3>{{ classItem.ClassName }}</h3>
+        <p><strong>Cuisine:</strong> {{ classItem.CuisineType }}</p>
+        <p><strong>Chef:</strong> {{ classItem.ChefName }}</p>
+        <p><strong>Duration:</strong> {{ classItem.DurationInHours }} hours</p>
+        <p><strong>Fee:</strong> ${{ classItem.Fee }}</p>
+
+        <button (click)="apply(classItem); $event.stopPropagation()" [disabled]="classItem.applied"
+          class="btn btn-primary apply-btn" aria-label="Apply for {{classItem.ClassName}}">
+          {{ classItem.applied ? 'Applied' : 'Apply' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div *ngIf="modalOpen" class="modal-overlay" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <button class="modal-close" (click)="closeModal()" aria-label="Close modal">&times;</button>
+        <h2>{{ selectedClass?.ClassName }}</h2>
+        <p><strong>Cuisine Type:</strong> {{ selectedClass?.CuisineType }}</p>
+        <p><strong>Chef Name:</strong> {{ selectedClass?.ChefName }}</p>
+        <p><strong>Location:</strong> {{ selectedClass?.Location }}</p>
+        <p><strong>Duration:</strong> {{ selectedClass?.DurationInHours }} hours</p>
+        <p><strong>Fee:</strong> ${{ selectedClass?.Fee }}</p>
+        <p><strong>Ingredients Provided:</strong> {{ selectedClass?.IngredientsProvided }}</p>
+        <p><strong>Skill Level:</strong> {{ selectedClass?.SkillLevel }}</p>
+        <p><strong>Special Requirements:</strong> {{ selectedClass?.SpecialRequirements }}</p>
+      </div>
+    </div>
+  </div>
+</div>

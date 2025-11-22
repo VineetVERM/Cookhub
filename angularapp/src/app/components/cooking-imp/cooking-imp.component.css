@@ -1,0 +1,58 @@
+.importance-bg-wrapper {
+    position: relative;
+    min-height: 70vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat;
+    /* fallback color for slower loads */
+    background-color: #222;
+  }
+  .importance-bg-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(31,41,55,0.72);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+  }
+  
+  .glass-card.importance-card {
+    position: relative;
+    z-index: 2;
+    max-width: 670px;
+    margin: 48px auto;
+    padding: 40px 32px;
+    border-radius: 22px;
+    background: rgba(31,41,55,0.68);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.17);
+    color: #fff;
+    text-align: left;
+  }
+  
+  .glass-card.importance-card h3 {
+    font-size: 2.1rem;
+    margin-bottom: 16px;
+    color: #b2ff59;
+    font-weight: 700;
+  }
+  
+  .glass-card.importance-card p {
+    font-size: 1.16rem;
+    margin-bottom: 22px;
+    color: #fff;
+    line-height: 1.7;
+  }
+  
+  .glass-card.importance-card ul {
+    padding-left: 22px;
+    margin: 0;
+    font-size: 1.09rem;
+  }
+  .glass-card.importance-card ul li {
+    margin-bottom: 10px;
+    color: #cff554;
+  }
+  

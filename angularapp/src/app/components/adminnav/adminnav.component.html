@@ -1,0 +1,33 @@
+<!-- Admin Navbar (same style and animation as user/home navbar) -->
+<div class="navbar" *ngIf="(aService.currentUser | async)?.UserRole === 'Admin'">
+    <div class="logo">
+      <img [src]="logo" alt="Cooking Hub Logo" routerLink="/home" />
+    </div>
+   
+    <nav class="nav-links">
+      <a class="btn-link user-display" (click)="navigateWithLoader('/admin/profile')">{{ userName }} / Admin</a>
+      <a class="btn-link" (click)="navigateWithLoader('/home')">Home</a>
+   
+      <div class="dropdown">
+        <button class="btn-link dropbtn">Cooking Class</button>
+        <div class="dropdown-content">
+          <a (click)="navigateWithLoader('/admin/add-class')">Add Class</a>
+          <a (click)="navigateWithLoader('/admin/view-class')">View Class</a>
+        </div>
+      </div>
+   
+      <a class="btn-link" (click)="navigateWithLoader('/admin/view-applied-request')">Class Requests</a>
+      <a class="btn-link" (click)="navigateWithLoader('/admin/view-feedback')">Feedbacks</a>
+   
+      <button class="btn-link logout-btn" (click)="logout()">Logout</button>
+    </nav>
+  </div>
+   
+  <!-- Logout Confirmation Modal -->
+  <div *ngIf="showLogoutModal" class="modal">
+    <div class="modal-content">
+      <p>Are you sure you want to logout?</p>
+      <button (click)="confirmLogout()" class="btn logout-btn">Yes, Logout</button>
+      <button (click)="cancelLogout()" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>

@@ -1,0 +1,177 @@
+/* Container and card with glass effect */
+.profile-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 36px 28px;
+  border-radius: 26px;
+  background: rgba(31, 41, 55, 0.85);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(11px);
+  color: #b2ff59;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+/* Title */
+.profile-container h2 {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #d4ff8c;
+  font-size: 2rem;
+  letter-spacing: 0.7px;
+  user-select: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Labels */
+.profile-details label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #a7d36a;
+  user-select: none;
+}
+
+/* Inputs */
+.profile-details input {
+  width: 90%;
+  padding: 12px 15px;
+  margin-top: 6px;
+  font-size: 1rem;
+  color: #d4ff8c;
+  background: rgba(49, 63, 76, 0.85);
+  border: 1.5px solid #72bf44;
+  border-radius: 12px;
+  outline: none;
+  font-family: 'Segoe UI', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-details input:focus {
+  border-color: #bbff4f;
+  box-shadow: 0 0 10px 2px #bbff4faa;
+}
+
+/* Button group */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+/* Buttons base */
+.btn {
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(178, 255, 89, 0.7);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+  border: none;
+  color: #1b1b1b;
+}
+
+/* Edit button */
+.edit-btn {
+  background-color: #4da6ff;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(77, 166, 255, 0.7);
+}
+
+.edit-btn:hover {
+  background-color: #3a8ae0;
+  box-shadow: 0 8px 22px rgba(58, 138, 224, 0.9);
+}
+
+/* Save button */
+.save-btn {
+  background-color: #b2ff59;
+  color: #1b1b1b;
+}
+
+.save-btn:hover {
+  background-color: #9be04d;
+  box-shadow: 0 8px 22px rgba(155, 224, 77, 0.94);
+}
+
+/* Password section container */
+.password-section {
+  margin-top: 36px;
+  border-top: 1px solid rgba(178, 255, 89, 0.3);
+  padding-top: 24px;
+}
+
+/* Password toggle button */
+.password-btn {
+  background-color: #ffcc44;
+  color: #3b3b3b;
+  box-shadow: 0 4px 14px rgba(255, 204, 68, 0.7);
+}
+
+.password-btn:hover {
+  background-color: #e6b02d;
+  box-shadow: 0 6px 18px rgba(230, 176, 45, 0.8);
+}
+
+/* Password form inputs */
+.password-form input {
+  width: 90%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  color: #d4ff8c;
+  background: rgba(49, 63, 76, 0.85);
+  border: 1.5px solid #72bf44;
+  border-radius: 12px;
+  outline: none;
+  font-family: 'Segoe UI', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.password-form input:focus {
+  border-color: #bbff4f;
+  box-shadow: 0 0 10px 2px #bbff4faa;
+}
+
+/* Error messages */
+.error {
+  color: #fa5656;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  user-select: text;
+}
+
+/* Popup success message */
+.success-popup {
+  background-color: #28a745;
+  color: white;
+  padding: 14px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(40, 167, 69, 0.85);
+  user-select: none;
+  letter-spacing: 0.03em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .profile-container {
+    margin: 20px 15px;
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}

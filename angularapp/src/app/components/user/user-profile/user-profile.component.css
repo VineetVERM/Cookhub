@@ -1,0 +1,151 @@
+.profile-card {
+  max-width: 500px;
+  margin: 40px auto;
+  margin-top: 60px;
+  padding: 36px 28px;
+  background: rgba(31, 41, 55, 0.85);
+  border-radius: 26px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(50px);
+  color: #b2ff59;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+.profile-card h2 {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #d4ff8c;
+  font-size: 2rem;
+  letter-spacing: 0.7px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  user-select: none;
+}
+
+.profile-card p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+  color: #b2ff59cf;
+}
+
+.profile-card label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 700;
+  color: #9ee37d;
+  user-select: none;
+}
+
+.profile-card input {
+  width: 94%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1.5px solid #4ba53b;
+  font-size: 1rem;
+  background: rgba(49, 63, 76, 0.85);
+  color: #d4ff8c;
+  outline: none;
+  font-family: 'Segoe UI', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card input:focus {
+  border-color: #bbff4f;
+  box-shadow: 0 0 10px 3px #bbff4faa;
+}
+
+/* Button styles */
+
+button {
+  padding: 14px 26px;
+  margin: 8px 6px 6px 0;
+  border: none;
+  border-radius: 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 6px 18px rgba(178, 255, 89, 0.75);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #4da6ff;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(77, 166, 255, 0.75);
+}
+
+.btn-primary:hover {
+  background-color: #3a8ae0;
+  box-shadow: 0 8px 22px rgba(58, 138, 224, 0.9);
+}
+
+.btn-success {
+  background-color: #b2ff59;
+  color: #1a1a1a;
+  box-shadow: 0 6px 18px rgba(178, 255, 89, 0.95);
+}
+
+.btn-success:hover {
+  background-color: #9be04d;
+  box-shadow: 0 8px 22px rgba(155, 224, 77, 0.94);
+}
+
+.btn-warning {
+  background-color: #ffcc44;
+  color: #3b3b3b;
+  box-shadow: 0 6px 18px rgba(255, 204, 68, 0.85);
+}
+
+.btn-warning:hover {
+  background-color: #e6b02d;
+  box-shadow: 0 8px 22px rgba(230, 176, 45, 0.8);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(108, 117, 125, 0.6);
+}
+
+.btn-secondary:hover {
+  background-color: #565e64;
+  box-shadow: 0 8px 22px rgba(86, 94, 100, 0.75);
+}
+
+/* Success and error messages */
+
+.success-popup {
+  background-color: rgba(40, 167, 69, 0.85);
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(40, 167, 69, 0.95);
+  user-select: none;
+}
+
+.error {
+  color: #fa5656;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  user-select: text;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .profile-card {
+    margin: 20px 15px;
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+}

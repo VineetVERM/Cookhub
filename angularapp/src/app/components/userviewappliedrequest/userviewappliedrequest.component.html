@@ -1,0 +1,26 @@
+<div class="applied-blur-wrapper">
+  <div class="applied-requests-container">
+    <h2>Applied Class Requests</h2>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Class Name</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let req of appliedRequests">
+            <td>{{ req.className }}</td>
+            <td>{{ req.Status }}</td>
+            <td>
+              <button (click)="deleteRequest(req.CookingClassRequestId)" [disabled]="req.Status !== 'Pending'">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

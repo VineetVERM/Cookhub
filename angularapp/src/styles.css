@@ -1,0 +1,7 @@
+body, .global-bg {
+    min-height: 100vh;
+    background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat fixed;
+    background-color: #181b23; /* fallback */
+    margin: 0;
+    padding: 0;
+  }

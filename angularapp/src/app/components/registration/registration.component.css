@@ -1,0 +1,220 @@
+/* Full screen background */
+.register-wrapper {
+  height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-1512058564366-18510be2db19') no-repeat center center/cover;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: auto;
+  padding-top: 150px;
+}
+
+.register-wrapper::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(30px);
+  z-index: -1;
+}
+
+
+/* Glass Card */
+.register-glass-card {
+  position: relative;
+  width: 380px;
+  padding: 35px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(50px);
+  color: white;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.register-glass-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 95%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 8px #b2ff59;
+}
+
+/* Error */
+.error {
+  color: #b2ff59;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* Button */
+.register-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: white;
+  border: 2px solid #b2ff59;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+.register-btn:hover {
+  background: #b2ff59;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+/* Login link */
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.login-link a {
+  color: #b2ff59;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success Message */
+.successMessage {
+  background: rgba(120, 255, 120, 0.15);
+  color: #9dff9d;
+  border-left: 3px solid #7CFC00;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+}
+
+/* Error Message (more visible than input errors) */
+.errorMessage {
+  background: rgba(255, 100, 100, 0.18);
+  color: #ff8a8a;
+  border-left: 3px solid #ff4d4d;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+}
+
+/* Dropdown (Role Select) */
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.form-group select:focus {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 8px #b2ff59;
+}
+
+.form-group select option {
+  color: #000;
+  /* keeps dropdown text readable */
+}
+
+
+/* ✅ Full Screen Translucent Overlay */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.logo-loader img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  /* ✅ makes it perfectly circular */
+  object-fit: cover;
+  /* ✅ crops/centers inside circle properly */
+  border: 4px solid #b2ff59;
+  /* ✅ stylish green ring */
+  animation: spinLogo 1.6s linear infinite;
+  filter: drop-shadow(0 0 10px #b2ff59);
+}
+
+
+@keyframes spinLogo {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}

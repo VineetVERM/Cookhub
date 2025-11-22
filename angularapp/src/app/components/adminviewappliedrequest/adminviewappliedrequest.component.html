@@ -1,0 +1,48 @@
+<div class="requests-blur-wrapper">
+  <div class="admin-requests-container">
+    <h2>Class Requests for Approval</h2>
+    <div class="filters">
+      <select [(ngModel)]="filterStatus" (change)="onFilterChange()">
+        <option value="All">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>S.No.</th>
+            <th>Request Date</th>
+            <th>Dietary Preferences</th>
+            <th>Cooking Goals</th>
+            <th>Comments</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let req of filteredRequests; let i = index">
+            <td>{{i + 1}}</td>
+            <td>{{req.RequestDate | date:'short' }}</td>
+            <td>{{req.DietaryPreferences}}</td>
+            <td>{{req.CookingGoals}}</td>
+            <td>{{req.Comments}}</td>
+            <td>{{req.Status}}</td>
+            <td>
+              <button class="btn-approve" (click)="approveRequest(req.CookingClassRequestId)"
+                [disabled]="req.Status !== 'Pending'">Approve</button>
+              <button class="btn-reject" (click)="rejectRequest(req.CookingClassRequestId)"
+                [disabled]="req.Status !== 'Pending'">Reject</button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredRequests.length === 0">
+            <td colspan="8" style="text-align:center;">Oops! No records found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

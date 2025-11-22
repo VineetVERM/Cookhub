@@ -1,0 +1,317 @@
+body,
+.background-blur-wrapper {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+.background-blur-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.background-blur-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat;
+  filter: blur(9px) brightness(0.72);
+  background-color: #292b2f;
+}
+
+.glass-content-container {
+  position: relative;
+  z-index: 2;
+  max-width: 100%; /* allow full width */
+  width: 1000px; /* width to fit exactly 3 cards + gaps (300 * 3 + 24px * 2) */
+  margin: 55px auto 0 auto;
+  padding: 36px 34px 40px 34px;
+  border-radius: 26px;
+  background: rgba(31, 41, 55, 0.84);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(11px);
+  color: #fff;
+  overflow: visible; /* allow grid room */
+  box-sizing: border-box;
+}
+
+.glass-content-container h2 {
+  text-align: center;
+  margin-bottom: 26px;
+  color: #fff;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.10);
+}
+
+.search-bar {
+  margin-bottom: 18px;
+  padding: 10px 18px;
+  width: 100%;
+  max-width: 420px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.17);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-bar:focus {
+  border-color: #b2ff59;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Table wrapper ensures box-shadow and corners respected */
+.table-wrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: auto;
+  margin-top: 14px;
+  background: none;
+  box-shadow: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  color: #fff;
+}
+
+th,
+td {
+  padding: 14px 18px;
+  text-align: left;
+  border: none;
+  /* Remove old borders */
+  background: transparent;
+}
+
+th {
+  background: rgba(55, 65, 81, 0.26);
+  color: #b2ff59;
+  font-size: 1.09rem;
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+tr:nth-child(odd) td {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Rounded corners for the table on first/last rows & cols */
+table thead tr th:first-child {
+  border-top-left-radius: 12px;
+}
+
+table thead tr th:last-child {
+  border-top-right-radius: 12px;
+}
+
+table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+
+table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
+/* Button style matches the glass effect */
+button {
+  padding: 6px 17px;
+  background: transparent;
+  border: 2px solid #4da6ff;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+button:hover {
+  background: #4da6ff;
+  color: #fff;
+  border-color: #b2ff59;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 14px rgba(178, 255, 89, .09);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .glass-content-container {
+    max-width: 99vw;
+    padding: 18px 2vw;
+  }
+
+  table,
+  th,
+  td {
+    font-size: 0.96rem;
+    padding: 8px 4px;
+  }
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 300px); /* 3 fixed width cards */
+  gap: 24px;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+
+.class-card {
+  width: 250px; /* fixed card width */
+  background: rgba(31, 41, 55, 0.86);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 22px;
+  padding: 22px 26px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  color: #b2ff59;
+}
+
+.class-card:hover,
+.class-card:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(178, 255, 89, 0.42);
+  outline: none;
+}
+
+.class-card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  color: #d4ff8c;
+}
+
+.class-card p {
+  margin: 4px 0;
+  font-size: 1rem;
+  color: #e0e9d2;
+}
+
+.apply-btn {
+  margin-top: 15px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: transparent;
+  border: 2px solid #b2ff59;
+  color: #b2ff59;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+  align-self: flex-start;
+}
+
+.apply-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.apply-btn:hover:not(:disabled) {
+  background-color: #b2ff59;
+  color: #1b1b1b;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 31, 42, 0.73);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  backdrop-filter: blur(5px);
+  padding: 10px;
+}
+
+.modal-content {
+  background: rgba(31, 41, 55, 0.96);
+  border-radius: 18px;
+  padding: 30px 32px;
+  max-width: 480px;
+  width: 100%;
+  color: #d4ff8c;
+  position: relative;
+  box-shadow: 0 12px 22px rgba(178, 255, 89, 0.33);
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  background: transparent;
+  border: none;
+  font-size: 2.8rem;
+  color: #b2ff59;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #c9ff82;
+}
+
+.modal-content p {
+  margin: 8px 0;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    max-width: 95vw;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 300px); /* optional for smaller screens */
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-container {
+    grid-template-columns: 1fr; /* single column on small screens */
+    padding: 0 5px;
+  }
+}

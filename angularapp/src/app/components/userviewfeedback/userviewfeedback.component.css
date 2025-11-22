@@ -1,0 +1,114 @@
+.feedback-blur-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.feedback-blur-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat;
+  filter: blur(9px) brightness(0.73);
+  background-color: #292b2f;
+}
+
+.feedback-glass-container {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 80px auto 0 auto;
+  padding: 36px 32px 32px 32px;
+  border-radius: 25px;
+  background: rgba(31,41,55,0.83);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  overflow: hidden;
+}
+
+.feedback-glass-container h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  color: #b2ff59;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.10);
+}
+
+.table-wrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow-x: auto;
+  margin-top: 14px;
+  background: none;
+  box-shadow: none;
+}
+
+.feedback-table {
+  min-width: 650px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.feedback-table th, .feedback-table td {
+  padding: 13px 15px;
+  text-align: left;
+  border: none;
+  background: transparent;
+}
+
+.feedback-table th {
+  background: rgba(55,65,81,0.30);
+  color: #b2ff59;
+  font-size: 1.07rem;
+  font-weight: 700;
+}
+
+.feedback-table tr:nth-child(even) td { background: rgba(255,255,255,0.04);}
+.feedback-table tr:nth-child(odd) td { background: rgba(255,255,255,0.11);}
+.feedback-table tr:last-child td { border-bottom: none; }
+
+.feedback-table th:first-child { border-top-left-radius: 11px; }
+.feedback-table th:last-child  { border-top-right-radius: 11px;}
+.feedback-table tr:last-child td:first-child  { border-bottom-left-radius: 11px;}
+.feedback-table tr:last-child td:last-child   { border-bottom-right-radius: 11px;}
+
+.no-data {
+  text-align: center;
+  font-size: 1.09rem;
+  color: #c4ffe1;
+  font-weight: 600;
+  margin-top: 20px;
+  background: rgba(38,69,84,0.20);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.error-message {
+  color: #ff8695;
+  text-align: center;
+  font-weight: bold;
+  background: rgba(58,20,32,0.18);
+  border-radius: 6px;
+  margin: 16px auto;
+  padding: 8px 12px;
+  max-width: 400px;
+}
+
+@media (max-width: 900px) {
+  .feedback-glass-container {
+    max-width: 99vw;
+    padding: 16px 2vw;
+  }
+  .feedback-table, .feedback-table th, .feedback-table td {
+    font-size: 0.97rem;
+    padding: 7px 3px;
+  }
+}

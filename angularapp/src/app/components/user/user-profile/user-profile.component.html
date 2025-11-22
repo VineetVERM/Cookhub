@@ -1,0 +1,54 @@
+<div class="profile-card">
+  <!-- Success Popup -->
+  <!-- <div *ngIf="showSuccessMessage" class="success-popup">
+    ✅ Changes made successfully!
+  </div> -->
+
+  <h2>User Profile</h2>
+
+  <!-- Profile View -->
+  <div *ngIf="!isEditing">
+    <p><strong>Username:</strong> {{ user.Username }}</p>
+    <p><strong>Email:</strong> {{ user.Email }}</p>
+    <p><strong>Mobile:</strong> {{ user.MobileNumber }}</p>
+    <p><strong>Role:</strong> {{ user.UserRole }}</p>
+    <!-- <button class="btn btn-primary" (click)="toggleEdit()">Edit Profile</button> -->
+  </div>
+
+  <!-- Profile Edit -->
+  <div *ngIf="isEditing" class="edit-section">
+    <label>Username:
+      <input [(ngModel)]="user.Username" required />
+    </label><br>
+    <label>Email:
+      <input [(ngModel)]="user.Email" type="email" required />
+    </label><br>
+    <label>Mobile:
+      <input [(ngModel)]="user.MobileNumber" pattern="[0-9]{10}" required />
+    </label><br>
+    <!-- <button class="btn btn-success" (click)="saveChanges()">Save</button>
+    <button class="btn btn-secondary" (click)="toggleEdit()">Cancel</button> -->
+  </div>
+
+  <hr>
+
+  <!-- Password Change -->
+  <div *ngIf="!isChangingPassword">
+    <button class="btn btn-warning" (click)="togglePasswordChange()">Change Password</button>
+  </div>
+
+  <div *ngIf="isChangingPassword" class="password-section">
+    <label>New Password:
+      <input type="password" [(ngModel)]="newPassword" required minlength="8" />
+    </label><br>
+    <label>Confirm Password:
+      <input type="password" [(ngModel)]="confirmPassword" required />
+    </label><br>
+
+    <!-- Validation Errors -->
+    <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
+
+    <button class="btn btn-success" (click)="changePassword()">Save Password</button>
+    <button class="btn btn-secondary" (click)="togglePasswordChange()">Cancel</button>
+  </div>
+</div>

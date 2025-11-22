@@ -1,0 +1,69 @@
+<div class="request-wrapper">
+  <div class="request-card">
+    <div class="card-header">
+      <h2>Cooking Class Request Form</h2>
+      <button class="back-btn" (click)="goBack()">Back</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #requestForm="ngForm">
+      <!-- Phone Number -->
+      <div class="form-group">
+        <label for="phone">Phone Number*</label>
+        <input type="text" id="phone" name="phone" [(ngModel)]="request.phone" required maxlength="50"
+          placeholder="Enter your phone number" #phone="ngModel" pattern="^[0-9]{10}$" maxlength="10" minlength="10" />
+        <div class="error" *ngIf="phone.invalid && phone.touched">
+          Phone number is required.
+        </div>
+      </div>
+
+      <!-- Cooking Class (Auto-filled & Read-only) -->
+      <div class="form-group">
+        <label for="className">Cooking Class*</label>
+        <input type="text" id="className" name="className" [(ngModel)]="request.className" required readonly disabled
+          maxlength="50" #className="ngModel" />
+        <div class="error" *ngIf="className.invalid && className.touched">
+          Class name is required.
+        </div>
+      </div>
+
+      <!-- Dietary Preferences -->
+      <div class="form-group">
+        <label for="DietaryPreferences">Dietary Preferences*</label>
+        <textarea id="DietaryPreferences" name="DietaryPreferences" [(ngModel)]="request.DietaryPreferences" rows="3"
+          required maxlength="500" placeholder="Enter any dietary preferences (e.g., vegetarian, gluten-free)"
+          #dietary="ngModel" pattern=".*\S.*"></textarea>
+        <div class="char-counter">
+          {{ dietary.value?.length || 0 }}/500 characters
+        </div>
+        <div class="error" *ngIf="dietary.invalid && dietary.touched">
+          Dietary preferences are required.
+        </div>
+      </div>
+
+      <!-- Reason -->
+      <div class="form-group">
+        <label for="reason">Reason*</label>
+        <textarea id="reason" name="reason" [(ngModel)]="request.reason" rows="4" required maxlength="500"
+          placeholder="Why do you want to join this class?" #reason="ngModel" pattern=".*\S.*"></textarea>
+        <div class="char-counter">
+          {{ reason.value?.length || 0 }}/500 characters
+        </div>
+        <div class="error" *ngIf="reason.invalid && reason.touched">
+          Reason is required.
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-submit" [disabled]="requestForm.invalid">
+        Submit
+      </button>
+    </form>
+
+    <div class="popup" *ngIf="showPopup">
+      <div class="popup-content success-message">
+        <h2>Successfully Submitted!</h2>
+        <button class="ok-btn" (click)="closePopup()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

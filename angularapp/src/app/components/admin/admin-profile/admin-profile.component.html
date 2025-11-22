@@ -1,0 +1,48 @@
+<div class="profile-container">
+  <h2>Admin Profile</h2>
+
+  <div *ngIf="showSuccessMessage" class="success-popup">
+    Profile updated successfully!
+  </div>
+
+
+  <div class="profile-details">
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="user.Email" [readonly]="!isEditing" name="Email" maxlength="50" minlength="5"/>
+
+    <label>Username:</label>
+    <input type="text" [(ngModel)]="user.Username" [readonly]="!isEditing" name="Username" maxlength="30" minlength="3" />
+
+    <label>Mobile Number:</label>
+    <input type="text" [(ngModel)]="user.MobileNumber" [readonly]="!isEditing" minlength="10" maxlength="10" />
+
+    <label>Role:</label>
+    <input type="text" [(ngModel)]="user.UserRole" readonly disabled />
+  </div>
+
+
+  <!-- <div class="button-group">
+    <button (click)="toggleEdit()" class="btn edit-btn">
+      {{ isEditing ? 'Cancel' : 'Edit Profile' }}
+    </button>
+    <button *ngIf="isEditing" (click)="saveChanges()" class="btn save-btn">
+      Save Changes
+    </button>
+  </div> -->
+
+  <div class="password-section">
+    <button (click)="togglePasswordChange()" class="btn password-btn">
+      {{ isChangingPassword ? 'Cancel' : 'Change Password' }}
+    </button>
+
+    <div *ngIf="isChangingPassword" class="password-form">
+      <input type="password" placeholder="New Password" [(ngModel)]="newPassword" />
+      
+      <input type="password" placeholder="Confirm Password" [(ngModel)]="confirmPassword" />
+      <div class="error" *ngIf="passwordError">{{ passwordError }}</div>
+      <button (click)="changePassword()" class="btn save-btn">
+        Update Password
+      </button>
+    </div>
+  </div>
+</div>

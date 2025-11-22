@@ -1,0 +1,81 @@
+<div class="admin-addclass-bg">
+  <div class="admin-addclass-card">
+    <h2>Create New Cooking Class</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="ClassName">Class Name <span class="required">*</span></label>
+          <input id="ClassName" type="text" formControlName="ClassName" pattern=".*\S.*" maxlength="50" />
+          <div class="error" *ngIf="form.get('ClassName')?.touched && form.get('ClassName')?.invalid">
+            Class Name is required.
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="CuisineType">Cuisine Type <span class="required">*</span></label>
+          <input id="CuisineType" type="text" formControlName="CuisineType" pattern=".*\S.*" maxlength="50" />
+          <div class="error" *ngIf="form.get('CuisineType')?.touched && form.get('CuisineType')?.invalid">
+            Cuisine Type is required.
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="ChefName">Chef Name <span class="required">*</span></label>
+          <input id="ChefName" type="text" formControlName="ChefName" pattern=".*\S.*" maxlength="50" />
+          <div class="error" *ngIf="form.get('ChefName')?.touched && form.get('ChefName')?.invalid">
+            Chef Name is required.
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="Location">Location <span class="required">*</span></label>
+          <input id="Location" type="text" formControlName="Location" pattern=".*\S.*" maxlength="50" />
+          <div class="error" *ngIf="form.get('Location')?.touched && form.get('Location')?.invalid">
+            Location is required.
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="DurationInHours">Duration (in hours) <span class="required">*</span></label>
+          <input id="DurationInHours" type="number" formControlName="DurationInHours" min="1" />
+          <div class="error" *ngIf="form.get('DurationInHours')?.touched && form.get('DurationInHours')?.invalid">
+            Duration is required (minimum 1 hour).
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="Fee">Fee <span class="required">*</span></label>
+          <input id="Fee" type="number" formControlName="Fee" min="0" step="0.01" />
+          <div class="error" *ngIf="form.get('Fee')?.touched && form.get('Fee')?.invalid">
+            Fee is required (cannot be negative).
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="IngredientsProvided">Ingredients Provided <span class="required">*</span></label>
+          <input id="IngredientsProvided" type="text" formControlName="IngredientsProvided" pattern=".*\S.*" maxlength="100" />
+          <div class="error" *ngIf="form.get('IngredientsProvided')?.touched && form.get('IngredientsProvided')?.invalid">
+            Ingredients Provided is required.
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="SkillLevel">Skill Level <span class="required">*</span></label>
+          <select id="SkillLevel" formControlName="SkillLevel">
+            <option value="" disabled selected>Select</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+          <div class="error" *ngIf="form.get('SkillLevel')?.touched && form.get('SkillLevel')?.invalid">
+            Skill Level is required.
+          </div>
+        </div>
+        <div class="form-field full-width">
+          <label for="SpecialRequirements">Special Requirements <span class="required">*</span></label>
+          <textarea id="SpecialRequirements" rows="3" formControlName="SpecialRequirements" maxlength="500" pattern=".*\S.*"></textarea>
+          <div class="char-counter">
+            {{ form.get('SpecialRequirements')?.value?.length || 0 }}/500 characters
+          </div>
+          <div class="error" *ngIf="form.get('SpecialRequirements')?.touched && form.get('SpecialRequirements')?.invalid">
+            Special Requirements are required.
+          </div>
+        </div>
+      </div>
+      <button type="submit" [disabled]="submitting || form.invalid" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</div>

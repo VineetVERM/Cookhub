@@ -1,0 +1,103 @@
+<div class="register-wrapper">
+  <div class="register-glass-card">
+    <h2>Register</h2>
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="Username">Username<span style="color: red;">*</span></label>
+        <input type="text" name="Username" [(ngModel)]="user.Username" #username="ngModel" pattern=".*\S.*" required
+          placeholder="Username*" />
+        <div *ngIf="(formSubmitted || username.touched) && username.invalid" class="error">
+          *Username is required
+        </div>
+        <!-- Username -->
+      </div>
+      <div class="form-group">
+        <!-- Email -->
+        <label for="Email">Email<span style="color: red;">*</span></label>
+        <input type="email" name="Email" [(ngModel)]="user.Email" #email="ngModel" required email
+          placeholder="Email*" />
+        <div *ngIf="(formSubmitted || email.touched) && email.invalid" class="error">
+          *Valid email is required
+        </div>
+      </div>
+      <div class="form-group">
+        <!-- <label for="Password">Password<span style="color: red;">*</span></label>
+        <input type="password" name="Password" [(ngModel)]="user.Password" #password="ngModel" required minlength="6"
+          placeholder="Password*" />
+        <div *ngIf="(formSubmitted || password.touched) && password.invalid" class="error">
+          *Password is required (min 6 characters)
+        </div> -->
+        <label for="Password">Password<span style="color: red;">*</span></label>
+        <input type="password" name="Password" [(ngModel)]="user.Password" #password="ngModel" required minlength="6"
+          pattern="^(?=.*[!@#$%&.?]).{6,}$"
+        placeholder="Password*"
+        />
+        <div *ngIf="(formSubmitted || password.touched) && password.errors?.required" class="error">
+          *Password is required
+        </div>
+        <div *ngIf="(formSubmitted || password.touched) && password.errors?.minlength" class="error">
+          *Password must be at least 6 characters
+        </div>
+        <div *ngIf="(formSubmitted || password.touched) && password.errors?.pattern" class="error">
+          *Password must contain at least one of the given special character (!@#$%&.?)
+        </div>
+      </div>
+
+
+
+      <div class="form-group">
+        <!-- Confirm Password -->
+        <label for="ConfirmPassword">Confirm Password<span style="color: red;">*</span></label>
+        <input type="password" name="ConfirmPassword" [(ngModel)]="confirmPassword" #confirmPasswordField="ngModel"
+          required placeholder="Confirm Password*" />
+        <div *ngIf="(formSubmitted || confirmPasswordField.touched) && confirmPasswordField.invalid" class="error">
+          *Confirm Password is required
+        </div>
+        <div *ngIf="(formSubmitted || confirmPasswordField.touched) && user.Password !== confirmPassword" class="error">
+          *Passwords do not match
+        </div>
+      </div>
+
+      <div class="form-group">
+        <!-- Mobile Number -->
+        <label for="MobileNumber">Mobile Number<span style="color: red;">*</span></label>
+        <input type="text" name="MobileNumber" [(ngModel)]="user.MobileNumber" #mobile="ngModel" required
+          pattern="^[0-9]{10}$" placeholder="Mobile Number*" maxlength="10" minlength="10" />
+        <div *ngIf="(formSubmitted || mobile.touched) && mobile.invalid" class="error">
+          *Valid 10-digit mobile number is required
+        </div>
+      </div>
+
+      <div class="form-group">
+
+        <!-- Role -->
+        <label for="UserRole">Role<span style="color: red;">*</span></label>
+        <select name="UserRole" [(ngModel)]="user.UserRole" #role="ngModel" required>
+          <option value="" disabled>Select a role</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+        </select>
+        <div *ngIf="(formSubmitted || role.touched) && role.invalid" class="error">
+          *Role is required
+        </div>
+      </div>
+
+      <re-captcha siteKey="6LepqvkrAAAAAPnCEckX5-g-aLOztp38RY1UQkOd" (resolved)="onCaptchaResolved($event)">
+      </re-captcha>
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="register-btn" [disabled]="registerForm.invalid">Register</button>
+
+    </form>
+  </div>
+  <div class="loader-overlay" *ngIf="showLoader">
+    <div class="logo-loader">
+      <img src="assets/images/159_20250829_165936_7064426-80x80.webp" alt="CookingHub Logo" />
+    </div>
+  </div>
+</div>

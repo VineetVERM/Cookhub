@@ -1,0 +1,50 @@
+<div class="feedback-blur-wrapper">
+    <div class="feedback-glass-container">
+      <h2 class="page-title">Feedback Details</h2>
+      <div class="table-wrapper">
+        <table class="feedback-table">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <!-- <th>User Name</th> -->
+              <th>Feedback</th>
+              <th>Posted Date</th>
+              <!-- <th>Action</th> -->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let fb of feedbackList; let i = index">
+              <td>{{ i + 1 }}</td>
+              <!-- <td>{{ fb.userName }}</td> -->
+              <td>{{ fb.FeedbackText }}</td>
+              <td>{{ fb.Date | date:'dd/MM/yyyy' }}</td>
+              <!-- <td>
+                <button class="show-btn" (click)="showProfile(fb)">Show Profile</button>
+              </td> -->
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Profile Modal -->
+    <div class="modal" *ngIf="showProfileModal">
+      <div class="modal-content">
+        <h3>User Details</h3>
+        <p>Email: {{ selectedUser?.Email }}</p>
+        <p>Username: {{ selectedUser?.Username }}</p>
+        <p>Mobile Number: {{ selectedUser?.MobileNumber }}</p>
+        <button class="close-btn" (click)="closeProfile()">Close</button>
+      </div>
+    </div>
+    
+    <!-- Logout Confirmation -->
+    <div class="modal" *ngIf="showLogoutModal">
+      <div class="modal-content">
+        <p>Are you sure you want to logout?</p>
+        <button class="confirm-btn" (click)="logout()">Yes, Logout</button>
+        <button class="cancel-btn" (click)="closeLogout()">Cancel</button>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,110 @@
+/* Wrapper for full page background */
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: linear-gradient(to right, #f8f9fa, #e0eafc);
+  padding: 20px;
+}
+
+/* Card styling */
+.profile-card {
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  max-width: 450px;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Heading */
+.profile-card h2 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Profile info text */
+.profile-info p {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #34495e;
+}
+
+/* Edit section heading */
+.edit-section h3 {
+  margin-bottom: 15px;
+  color: #007bff;
+  font-size: 20px;
+}
+
+/* Form container */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Form group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 18px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+button[type="button"] {
+  background: #6c757d;
+}
+
+button[type="button"]:hover {
+  background: #5a6268;
+}
+
+/* No user message */
+.no-user {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 18px;
+  color: #c0392b;
+}

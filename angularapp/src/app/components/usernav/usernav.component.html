@@ -1,0 +1,48 @@
+<nav class="navbar" *ngIf="(aService.currentUser | async)?.UserRole === 'User'">
+  <div class="logo">
+    <img src="assets/images/159_20250829_165936_7064426-80x80.webp" alt="Cooking Hub Logo" />
+  </div>
+
+  <ul class="nav-links">
+    <li>
+      <!-- <span class="user-display">{{ userName }} / User</span> -->
+      <span class="user-display">
+        <!-- <a (click)="goToProfile()">User </a> -->
+        <a (click)="goToProfile()">
+          {{ userName }} / User
+        </a>
+    </span>
+    </li>
+
+    <li><a routerLink="/home" class="btn-link" (click)="navigateWithLoader('/home')">Home</a></li>
+    <li><a routerLink="/impcooking" class="btn-link" (click)="navigateWithLoader('/impcooking')">Importance of
+        Cooking</a></li>
+    <li><a routerLink="/user/view-class" class="btn-link" (click)="navigateWithLoader('/user/view-class')">Cooking
+        Classes</a></li>
+    <li><a routerLink="/user/view-applied-request" class="btn-link"
+        (click)="navigateWithLoader('/user/view-applied-request')">Applied Class</a></li>
+
+    <li class="dropdown">
+      <button class="dropbtn" (click)="toggleFeedbackDropdown()" [attr.aria-expanded]="isFeedbackOpen" type="button">
+        Feedback
+      </button>
+      <div class="dropdown-content" *ngIf="isFeedbackOpen">
+        <a (click)="navigateWithLoader('/user/add-feedback')">Post Feedback</a>
+        <a (click)="navigateWithLoader('/user/view-feedback')">My Feedbacks</a>
+      </div>
+    </li>
+
+    <li>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </li>
+  </ul>
+
+</nav>
+<!-- Logout Confirmation Modal -->
+<div *ngIf="showLogoutModal" class="modal">
+  <div class="modal-content">
+    <p>Are you sure you want to logout?</p>
+    <button (click)="confirmLogout()" class="btn logout-btn">Yes, Logout</button>
+    <button (click)="cancelLogout()" class="btn btn-secondary">Cancel</button>
+  </div>
+</div>

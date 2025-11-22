@@ -1,0 +1,227 @@
+body,
+.background-blur-wrapper {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+.background-blur-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.background-blur-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url('https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg') center center/cover no-repeat;
+  filter: blur(9px) brightness(0.72);
+  background-color: #292b2f;
+}
+
+/* Container card with glass effect */
+.request-card {
+  background: rgba(31, 41, 55, 0.84);
+  padding: 30px 28px;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 520px;
+  margin: 55px auto 20px auto;
+  position: relative;
+  color: #d4ff8c;
+}
+
+/* Header styles */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-header h2 {
+  font-size: 1.8rem;
+  color: #b2ff59;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+
+.back-btn {
+  background: #4da6ff;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 10px rgba(77, 166, 255, 0.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #367ec7;
+  box-shadow: 0 3px 14px rgba(54, 126, 199, 0.6);
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #9ee37d;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+input,
+textarea {
+  width: 95%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #f0fdf4;
+  background: rgba(49, 63, 76, 0.8);
+  border: 1.5px solid #4ba53b;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-family: 'Segoe UI', sans-serif;
+  resize: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #a0f2a0;
+  box-shadow: 0 0 8px 1px #a0f2a0aa;
+}
+
+/* Errors */
+.error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* Character counter */
+.char-counter {
+  font-size: 0.75rem;
+  color: #8ec07c;
+  margin-top: 4px;
+  text-align: right;
+  user-select: none;
+}
+
+/* Submit button */
+.btn-submit {
+  display: inline-block;
+  width: 100%;
+  padding: 14px 0;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #1b1b1b;
+  background: #b2ff59;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(178, 255, 89, 0.7);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  margin-top: 12px;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #9be04d;
+  box-shadow: 0 8px 20px rgba(155, 224, 77, 0.8);
+}
+
+.btn-submit:disabled {
+  background-color: #666a6b;
+  color: #b4b7b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Popup overlay */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(6, 31, 42, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 10px;
+}
+
+/* Popup modal content */
+.popup-content {
+  background: rgba(31, 41, 55, 0.95);
+  border-radius: 20px;
+  padding: 28px 30px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(178, 255, 89, 0.46);
+  color: #d4ff8c;
+  font-size: 1.1rem;
+  text-align: center;
+  position: relative;
+  user-select: text;
+}
+
+/* Success message */
+.success-message {
+  font-weight: bold;
+  margin-bottom: 18px;
+  color: #9ee37d;
+}
+
+/* OK button */
+.ok-btn {
+  padding: 10px 22px;
+  background-color: #b2ff59;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(178, 255, 89, 0.87);
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.ok-btn:hover {
+  background-color: #9be04d;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .request-card {
+    max-width: 90vw;
+    padding: 24px 20px;
+  }
+
+  .popup-content {
+    max-width: 90vw;
+    font-size: 1rem;
+  }
+
+  .btn-submit,
+  .ok-btn {
+    font-size: 1rem;
+    padding: 12px 20px;
+  }
+}

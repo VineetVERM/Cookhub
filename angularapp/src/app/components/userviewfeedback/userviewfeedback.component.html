@@ -1,0 +1,29 @@
+<div class="feedback-blur-wrapper">
+  <div class="feedback-glass-container">
+    <h2>Your Feedbacks</h2>
+
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+    <div *ngIf="feedbackList.length === 0 && !errorMessage" class="no-data">
+      No feedback found.
+    </div>
+
+    <div class="table-wrapper" *ngIf="feedbackList.length > 0">
+      <table class="feedback-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let fb of feedbackList; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ fb.Date | date:'medium' }}</td>
+            <td>{{ fb.FeedbackText }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
