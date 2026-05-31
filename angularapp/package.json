@@ -24,7 +24,6 @@
     "ag-grid-community": "^23.2.1",
     "angularapp": "file:",
     "karma-coverage": "2.2.0",
-    "ng-recaptcha": "^8.0.1",
     "puppeteer": "^19.7.5",
     "rxjs": "~6.6.0",
     "sweetalert2": "^11.26.3",

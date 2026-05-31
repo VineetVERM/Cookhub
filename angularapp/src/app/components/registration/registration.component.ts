@@ -11,7 +11,6 @@ import Swal from 'sweetalert2';
   styleUrls: ['./registration.component.css']
 })
 export class RegistrationComponent implements OnInit {
-  captchaToken: string = '';
   user: User = {
     UserId: 0,
     Email: '',
@@ -33,11 +32,6 @@ export class RegistrationComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onCaptchaResolved(token: string) {
-    this.captchaToken = token;
-    console.log('CAPTCHA token:', token);
-  }
-
   onSubmit() {
     this.formSubmitted = true;
     this.errorMessage = '';
@@ -46,16 +40,6 @@ export class RegistrationComponent implements OnInit {
 
     if (this.user.Password !== this.confirmPassword) {
       this.errorMessage = 'Passwords do not match.';
-      return;
-    }
-
-    if (!this.captchaToken) { // Recaptcha
-      Swal.fire({
-        icon: 'error',
-        title: 'Captcha Failed',
-        text: 'Bots are not allowed. Please ask a human to login',
-      });
-      this.errorMessage = 'Please complete the CAPTCHA.';
       return;
     }
 

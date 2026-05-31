@@ -1,18 +1,40 @@
-angularapp/nodemodules
+# Angular Dependencies
+angularapp/node_modules/
+angularapp/dist/
+angularapp/.angular/
+
+# Angular build files
 angularapp/e2e
 angularapp/.browserslistrc
 angularapp/.editorconfig
-angularapp/angular.json
 angularapp/karma.conf.js
-angularapp/package-lock.json
-angularapp/tsconfig.app.json
-angularapp/tsconfig.json
-angularapp/package-lock.json
-angularapp/tsconfig.spec.json
 angularapp/tslint.json
-dotnetapp/dotnetapp.sln
-TestProject
-dotnetapp/Migrations
-angularapp/src/environments
-dotnetapp/.env
+
+# Environment files (keep these out of version control)
 angularapp/src/environments/environment.ts
+angularapp/src/environments/environment.prod.ts
+dotnetapp/.env
+
+# .NET/C# build files
+dotnetapp/bin/
+dotnetapp/obj/
+TestProject/bin/
+TestProject/obj/
+*.dll
+*.exe
+*.pdb
+.vs/
+.vscode/
+
+# Lock files (optional - uncomment if you want to ignore them)
+# angularapp/package-lock.json
+
+# IDE specific
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.DS_Store
+
+# Migrations (if you want to ignore)
+# dotnetapp/Migrations/

@@ -57,7 +57,7 @@ export class AuthService {
 
   getUserId(): number | null {
     const user = this.currentUserValue;
-    return user ? user.UserId : null;
+    return user?.UserId ?? null;
   }
 
   isAdmin(): boolean {
@@ -77,8 +77,8 @@ export class AuthService {
   getUserInfo(): { id: number, username: string } {
     const user = this.currentUserValue;
     return {
-      id: user ? user.UserId : 0,
-      username: user ? user.Username : ''
+      id: user?.UserId ?? 0,
+      username: user?.Username ?? ''
     };
   }
 

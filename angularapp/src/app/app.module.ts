@@ -30,7 +30,7 @@ import { UserProfileComponent } from './components/user/user-profile/user-profil
 import { AgGridAngular, AgGridModule } from 'ag-grid-angular';
 import { ActionCellRendererComponent } from './components/action-cell-renderer/action-cell-renderer.component';
 // import { AgGridModule } from 'ag-grid-angular';
-import { RecaptchaModule } from 'ng-recaptcha';
+
 
 @NgModule({
   declarations: [
@@ -65,8 +65,7 @@ import { RecaptchaModule } from 'ng-recaptcha';
     ReactiveFormsModule,
     HttpClientModule,
     RouterModule,
-    AgGridModule.withComponents([ActionCellRendererComponent]),
-    RecaptchaModule
+    AgGridModule.withComponents([ActionCellRendererComponent])
   ],
   providers: [],
   bootstrap: [AppComponent]

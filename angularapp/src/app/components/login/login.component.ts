@@ -19,31 +19,15 @@ export class LoginComponent {
   successMessage: string = '';
   formSubmitted: boolean = false;
   showLoader: boolean = false;
-  captchaToken: string = '';
   showPassword: boolean = false;
 
 
 
   constructor(private authService: AuthService, private router: Router) { }
 
-  onCaptchaResolved(token: string) {
-    this.captchaToken = token;
-    console.log('CAPTCHA token:', token);
-  }
-
   onSubmit(): void {
     this.formSubmitted = true;
     this.errorMessage = '';
-
-    if (!this.captchaToken) { // Recaptcha
-      Swal.fire({
-        icon: 'error',
-        title: 'Captcha Failed',
-        text: 'Bots are not allowed. Please ask a human to login',
-      });
-      this.errorMessage = 'Please complete the CAPTCHA.';
-      return;
-    }
 
     if (this.loginData.Email && this.loginData.Password) {
 

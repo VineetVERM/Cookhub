@@ -23,7 +23,19 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(Environment.GetEnvironmentVariable("Connection_String")));
+{
+    // Use InMemory database for local testing, or SQL Server if connection string is provided
+    var connectionString = Environment.GetEnvironmentVariable("Connection_String");
+    if (string.IsNullOrEmpty(connectionString) || connectionString.Contains("LocalDb"))
+    {
+        options.UseInMemoryDatabase("CookHubDb");
+    }
+    else
+    {
+        options.UseSqlServer(connectionString);
+    }
+    options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
+});
 
 // Register Services
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -39,10 +51,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = Environment.GetEnvironmentVariable("Jwt_Issuer"),
-            ValidAudience = Environment.GetEnvironmentVariable("Jwt_Audience"),
+            ValidIssuer = Environment.GetEnvironmentVariable("Jwt_Issuer") ?? throw new InvalidOperationException("Jwt_Issuer not found"),
+            ValidAudience = Environment.GetEnvironmentVariable("Jwt_Audience") ?? throw new InvalidOperationException("Jwt_Audience not found"),
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("Jwt_Key")))
+                Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("Jwt_Key") ?? throw new InvalidOperationException("Jwt_Key not found")))
         };
     });
 
@@ -97,6 +109,27 @@ builder.Services.AddSwaggerGen(options =>
 
 
 var app = builder.Build();
+
+// Apply database migrations automatically (only for relational databases)
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    try
+    {
+        if (dbContext.Database.IsRelational())
+        {
+            dbContext.Database.Migrate();
+        }
+        else
+        {
+            dbContext.Database.EnsureCreated();
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Database initialization error: {ex.Message}");
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -29,9 +29,6 @@
         <div *ngIf="formSubmitted && password.invalid" class="error">Password is required</div>
       </div>
 
-      <re-captcha siteKey="6LepqvkrAAAAAPnCEckX5-g-aLOztp38RY1UQkOd"
-        (resolved)="onCaptchaResolved($event)"></re-captcha>
-
       <div *ngIf="errorMessage" class="error-message">
         <p>{{ errorMessage }}</p>
       </div>
